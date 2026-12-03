@@ -17,18 +17,21 @@
         <div class="row">
             <div class="col-lg-8">
                 <article th:object="${article}">
+                    <input type="hidden" id="article-id" th:value="*{id}">
                     <header class="mb-4">
                         <h1 class="rw-bolder mb-1" th:text="*{title}"></h1>
-                        <div class="text-muted fst-italic mb-2"></div>
+                        <div class="text-muted fst-italic mb-2" th:text="|Posted on *{#temporals.format(createdAt, 'yyyy-MM-dd HH:mm')}|"></div>
                     </header>
                     <section class="mb-5">
                         <p class="fs-5 mb-4" th:text="*{content}"></p>
                     </section>
-                    <button type="button" class="btn btn-primary btn-sm">수정</button>
-                    <button type="button" class="btn btn-secondary btn-sm">삭제</button>
+                    <button th:onclick="|location.href='@{/new-article(id=*{id})}'|"
+                            type="button" class="btn btn-primary btn-sm">수정</button>
+                    <button id="delete-btn" type="button" class="btn btn-secondary btn-sm">삭제</button>
                 </article>
             </div>
         </div>
     </div>
+    <script src="/js/article.js"></script>
 </body>
 </html>
